@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Negritude</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff;
+    overflow: hidden;
+}
+
+/* ===== LOADING ===== */
+#loading {
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+    perspective: 800px;
+}
+
+/* LOGO 3D */
+.loading-title {
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    animation: float3D 2.5s infinite ease-in-out;
+}
+
+/* 3D FLOAT */
+@keyframes float3D {
+    0%   { transform: rotateY(-15deg) translateY(0px); }
+    50%  { transform: rotateY(15deg) translateY(-8px); }
+    100% { transform: rotateY(-15deg) translateY(0px); }
+}
+
+/* LOADER 3D */
+.bar {
+    width: 160px;
+    height: 5px;
+    background: #eee;
+    border-radius: 10px;
+    margin-top: 20px;
+    overflow: hidden;
+    transform: translateZ(20px);
+}
+
+.bar::before {
+    content: "";
+    width: 60px;
+    height: 100%;
+    background: #000;
+    display: block;
+    animation: load 1s infinite ease-in-out;
+}
+
+@keyframes load {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(110px); }
+}
+
+/* ===== SITE ===== */
+#site {
+    display: none;
+}
+
+/* HEADER */
+.header {
+    text-align: center;
+    padding: 15px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    font-size: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+/* FUNDO */
+.background-text {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    text-align: center;
+    font-size: 80px;
+    font-weight: 900;
+    color: rgba(0,0,0,0.04);
+    transform: translateY(-50%);
+}
+
+/* CONTAINER */
+.container {
+    height: 85vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.content {
+    text-align: center;
+    width: 90%;
+    max-width: 300px;
+    perspective: 800px;
+}
+
+/* BOTÕES 3D */
+button {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 12px;
+    border: none;
+    border-radius: 12px;
+    font-weight: bold;
+    background: #000;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    transform: translateZ(0);
+    box-shadow: 0 6px 0 #333;
+}
+
+/* HOVER 3D */
+button:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+}
+
+/* CLIQUE REALISTA */
+button:active {
+    transform: translateY(3px) scale(0.98);
+    box-shadow: 0 2px 0 #333;
+}
+
+/* RESPONSIVO */
+@media (max-width: 480px) {
+    .background-text {
+        font-size: 55px;
+    }
+
+    .loading-title {
+        font-size: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADING -->
+<div id="loading">
+    <div class="loading-title">NEGRITUDE</div>
+    <div class="bar"></div>
+</div>
+
+<!-- SITE -->
+<div id="site">
+
+    <div class="header">NEGRITUDE</div>
+
+    <div class="background-text">NEGRITUDE</div>
+
+    <div class="container">
+        <div class="content">
+
+            <button onclick="abrirCatalogo()">CATÁLOGO</button>
+            <button onclick="abrirWhats()">WHATSAPP</button>
+
+        </div>
+    </div>
+
+</div>
+
+<script>
+setTimeout(() => {
+    document.getElementById("loading").style.display = "none";
+    document.getElementById("site").style.display = "block";
+}, 2500);
+
+function abrirCatalogo() {
+    window.location.href = "https://drive.google.com/drive/folders/1wZyk9BO4pw_Cd6nFLBRVawyVMBqlWg6e";
+}
+
+function abrirWhats() {
+    window.location.href = "https://api.whatsapp.com/send?phone=5592994781094";
+}
+</script>
+
+</body>
+</html>
